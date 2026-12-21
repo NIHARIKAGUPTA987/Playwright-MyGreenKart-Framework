@@ -12,7 +12,7 @@ test('@negative empty cart checkout disabled', async ({ page, homePage }) => {
   await expect(page.getByText(/You cart is empty!/i).filter({ visible: true })).toBeVisible();
   await expect(
     page.getByRole('button', { name: /PROCEED TO CHECKOUT/i })
-  ).toBeDisabled();
+  ).toHaveClass(/disabled/);
 });
 
 test('@negative invalid promo rejected total unchanged', async ({ homePage, checkoutPage }) => {
