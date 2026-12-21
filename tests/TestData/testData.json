@@ -1,0 +1,38 @@
+{
+    "validSearch":"Cucumber",
+    "invalidSearch":"xyzpizza123",
+    "partialSearch":"ca",
+"products":
+[
+    {"name":"Cucumber",
+     "qty":3,
+     "price":48
+    },
+    {"name":"Tomato",
+     "qty":2,
+     "price":16
+    }
+],
+
+"expectedCart":
+{"items":"2",
+"price":"176"
+},
+
+"e2e":
+{
+"product":"Brocolli",
+"qty":2,
+"total":240,
+"discount":"10%",
+"discounted":"216",
+"country":"India"
+},
+
+"promo":
+{
+"valid":"rahulshettyacademy",
+"invalid":"INVALID50",
+"empty":""
+}
+}
