@@ -21,9 +21,19 @@ jobs:
         env:
           BASE_URL: "https://rahulshettyacademy.com/seleniumPractise/#/"
         run: npx playwright test
+      - name: Generate Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate allure-results --clean -o allure-report
+      - name: Upload Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+         name: allure-report
+         path: allure-report/
+         retention-days: 30
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 30
+         name: playwright-report
+         path: tests/playwright-test-report/
+         retention-days: 30
