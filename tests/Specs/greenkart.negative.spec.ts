@@ -1,5 +1,5 @@
 import { test, expect } from '../Fixtures/fixtures';
-import data from '../Testdata/testData.json';
+import data from '../TestData/testData.json';
 
 test('@negative invalid search shows no products', async ({ page, homePage }) => {
   await homePage.search(data.invalidSearch);
